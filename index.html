@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Basic and premium interactive volume sliders built with HTML, CSS and JavaScript.">
+  <title>Volume Slider UI Upgrade</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>VOLUME SLIDER<br>UI UPGRADE</h1>
+      <p>HTML | CSS | JS</p>
+    </header>
+
+    <section class="demo-section" aria-labelledby="basic-heading">
+      <h2 id="basic-heading">Basic Volume Slider</h2>
+      <div class="slider-card basic-card">
+        <button class="volume-icon" type="button" data-mute="basic" aria-label="Mute basic volume" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg>
+        </button>
+        <input id="basic-slider" class="range basic-range" type="range" min="0" max="100" value="60" aria-label="Basic volume">
+        <output id="basic-value" for="basic-slider">60%</output>
+      </div>
+    </section>
+
+    <section class="demo-section premium-section" aria-labelledby="premium-heading">
+      <h2 id="premium-heading">Premium Volume Slider</h2>
+      <div class="slider-card premium-card">
+        <button class="volume-icon premium-icon" type="button" data-mute="premium" aria-label="Mute premium volume" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg>
+        </button>
+        <input id="premium-slider" class="range premium-range" type="range" min="0" max="100" value="60" aria-label="Premium volume">
+        <output id="premium-value" for="premium-slider">60%</output>
+      </div>
+    </section>
+
+    <p class="follow">FOLLOW FOR MORE UI INSPIRATION</p>
+
+    <section class="code-preview" aria-label="Code preview">
+      <div class="code-window">
+        <div class="window-bar"><i></i><i></i><i></i><span>index.html</span></div>
+        <pre><code><span class="pink">const</span> volumeSlider = document.querySelector(<span class="green">'#premium-slider'</span>);
+<span class="pink">const</span> volumeValue = document.querySelector(<span class="green">'#premium-value'</span>);
+
+volumeSlider.addEventListener(<span class="green">'input'</span>, () =&gt; {
+  volumeValue.textContent = <span class="blue">`${volumeSlider.value}%`</span>;
+});</code></pre>
+      </div>
+      <div class="code-window">
+        <div class="window-bar"><i></i><i></i><i></i><span>styles.css</span></div>
+        <pre><code><span class="pink">.premium-card</span> {
+  background: <span class="green">#fff</span>;
+  border-radius: <span class="blue">16px</span>;
+  box-shadow: <span class="green">0 8px 24px #8b75e522</span>;
+}
+<span class="pink">.premium-range</span> {
+  accent-color: <span class="green">#8b6cf6</span>;
+}</code></pre>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
